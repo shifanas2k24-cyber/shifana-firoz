@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For paraan ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: #ece5dd;
+            font-family: Arial;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .chat {
+            width: 350px;
+            height: 500px;
+            background: #efeae2;
+            border-radius: 15px;
+            padding: 10px;
+            overflow-y: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        .bubble {
+            max-width: 75%;
+            padding: 10px;
+            margin: 5px;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .left {
+            background: white;
+            align-self: flex-start;
+        }
+
+        .right {
+            background: #dcf8c6;
+            align-self: flex-end;
+            margin-left: auto;
+        }
+
+        .typing {
+            font-style: italic;
+            color: gray;
+            margin: 5px;
+        }
+
+        #controls {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 8px 15px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+        }
+
+        #love {
+            text-align: center;
+            font-size: 22px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        #blushBox, #replyBox {
+            text-align: center;
+            display: none;
+            margin-top: 10px;
+        }
+
+        input {
+            padding: 8px;
+            width: 70%;
+            border-radius: 8px;
+            border: none;
+        }
+
+        .heart {
+            position: absolute;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            from { transform: translateY(100vh); opacity: 1; }
+            to { transform: translateY(-10vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<audio id="music" src="music.mp3"></audio>
+<audio id="typingSound" src="typing.mp3"></audio>
+
+<div>
+    <div class="chat" id="chatBox"></div>
+
+    <div id="controls">
+        <button onclick="start()">Start 💌</button>
+    </div>
+
+    <div id="love">I LOVE YOU babes ❤️</div>
+
+    <div id="blushBox">
+        <p>Are you blushing? 😳</p>
+        <button onclick="blushYes()">Yes 🙈</button>
+        <button onclick="blushNo()">No 😏</button>
+        <div id="blushReply"></div>
+    </div>
+
+    <div id="replyBox">
+        <p>Reply to me 💬</p>
+        <input type="text" id="replyInput" placeholder="Type here..." />
+        <br>
+        <button onclick="sendWhatsApp()">Send ❤️</button>
+    </div>
+</div>
+
+<script>
+const messages = [
+    "Hmm... you opened this 😏",
+    "I was waiting for you...",
+    "Do you know something?",
+    "You’ve been on my mind 💭",
+    "Not just sometimes...",
+    "All the time 🙈",
+    "I tried to hide it...",
+    "But I couldn’t 😌",
+    "Because my heart is completely full of you ❤️",
+    "And one more thing...",
+    "I am all yours 💖"
+];
+
+let i = 0;
+
+function start() {
+    document.getElementById("music").play();
+    showMessage();
+}
+
+function showMessage() {
+    if (i >= messages.length) {
+        showFinal();
+        return;
+    }
+
+    showTyping();
+
+    setTimeout(() => {
+        removeTyping();
+        typeBubble(messages[i]);
+        i++;
+    }, 1500);
+}
+
+function showTyping() {
+    const chat = document.getElementById("chatBox");
+    const typing = document.createElement("div");
+    typing.className = "typing";
+    typing.id = "typing";
+    typing.innerText = "Farhan is typing...";
+    chat.appendChild(typing);
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function removeTyping() {
+    const typing = document.getElementById("typing");
+    if (typing) typing.remove();
+}
+
+function typeBubble(text) {
+    const chat = document.getElementById("chatBox");
+    const bubble = document.createElement("div");
+    bubble.className = "bubble left";
+    chat.appendChild(bubble);
+
+    let j = 0;
+
+    function typeLetter() {
+        if (j < text.length) {
+            bubble.innerHTML += text.charAt(j);
+
+            document.getElementById("typingSound").currentTime = 0;
+            document.getElementById("typingSound").play();
+
+            j++;
+            setTimeout(typeLetter, 40);
+        } else {
+            chat.scrollTop = chat.scrollHeight;
+            let delay = 2000;
+
+            if (text.includes("full of you") || text.includes("all yours")) {
+                delay = 3500;
+            }
+
+            setTimeout(showMessage, delay);
+        }
+    }
+
+    typeLetter();
+}
+
+function showFinal() {
+    document.getElementById("love").style.display = "block";
+
+    setTimeout(() => {
+        document.getElementById("blushBox").style.display = "block";
+    }, 1500);
+}
+
+function blushYes() {
+    document.getElementById("blushReply").innerHTML = "Aww I knew it 😄❤️";
+    showReply();
+}
+
+function blushNo() {
+    document.getElementById("blushReply").innerHTML = "Hmm I don't believe you 😏❤️";
+    showReply();
+}
+
+function showReply() {
+    setTimeout(() => {
+        document.getElementById("replyBox").style.display = "block";
+    }, 1000);
+}
+
+function explodeHearts() {
+    for (let i = 0; i < 25; i++) {
+        const heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.style.position = "absolute";
+        heart.style.left = "50%";
+        heart.style.top = "50%";
+
+        const angle = Math.random() * 360;
+        const distance = Math.random() * 200;
+
+        heart.style.transform = `translate(${Math.cos(angle)*distance}px, ${Math.sin(angle)*distance}px)`;
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1000);
+    }
+}
+
+function sendWhatsApp() {
+    let text = document.getElementById("replyInput").value;
+
+    explodeHearts();
+
+    let url = "https://wa.me/918075296800?text=" + encodeURIComponent(text);
+
+    setTimeout(() => {
+        window.open(url, "_blank");
+    }, 800);
+}
+
+// floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.classList.add("heart");
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
